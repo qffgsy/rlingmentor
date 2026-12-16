@@ -20,7 +20,7 @@ as_token_table(d, text = "text")
   \item{cols}{Required column names.}
   \item{text}{Column containing whitespace-delimited tokens, or a string to inspect for font coverage.}
 }
-\details{Token tables use doc_id, sent_id, positive integer token_id, token and group. The position key is unique. A document belongs to one group. Conversion expects one row per sentence with doc_id, sent_id, group and text. This does not perform linguistic segmentation. Numeric measurement columns must be finite when observed.}
+\details{Token tables use doc_id, sent_id, positive integer token_id, token and group. The position key is unique. A document belongs to one group. Conversion expects one row per sentence with doc_id, sent_id, group and text. This does not perform linguistic segmentation. Numeric measurement columns must be finite when observed. The bundled interval and region examples expose signed estimates, bounds and coordinates as numbers. CSV imports preserve unrecognised columns as text until the relevant task validates them.}
 \value{A data frame. Validators return their input invisibly or signal an error.}
 \examples{
 d <- ling_example()

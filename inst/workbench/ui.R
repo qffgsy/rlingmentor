@@ -31,7 +31,7 @@ ui <- fluidPage(
   tags$head(tags$meta(charset = "UTF-8"),
     tags$style(HTML(paste(readLines(.resources("workbench","style.css"), encoding = "UTF-8"),
                           collapse = "\n")))),
-  tags$header(h1(span("rlingmentor"),"语言学研究工作台"), tags$small("本地 R 计算　 /　科研制图版 1.2.0")),
+  tags$header(h1(span("rlingmentor"),"语言学研究工作台"), tags$small("本地 R 计算　 /　科研制图版 1.2.1")),
   tags$main(
     tags$aside(
       pick("task", "研究任务", choices,"freq"),

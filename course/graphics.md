@@ -1,4 +1,4 @@
-# rlingmentor 1.2.0 科研制图指南
+# rlingmentor 1.2.1 科研制图指南
 
 | 工作台任务 | run_task 名称 | 函数 | 合成 CSV |
 |---|---|---|---|
@@ -95,6 +95,10 @@ plot_predictions(prediction_intervals(fit, g, "practice", "course"))
 - `document_features(d, field="pos")` 把词表转换为文档计数矩阵。列数限制会改变入选特征的合计。PCA 默认先转篇内比例，再标准化特征。查看数据表中的 scores、loadings、variance、features，核对零方差列。参见 [R 的 prcomp 文档](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/prcomp.html)。
 - 对应分析对计数矩阵的独立模型标准化残差做奇异值分解，行列均展示主坐标。请分别比较文档与文档、特征与特征。两类点的几何距离没有直接的相似性解释。参见 [ca 技术说明](https://cran.r-project.org/web/packages/ca/refman/ca.html)。
 - 聚类用欧氏距离，可选择 Ward.D2、single、average 或 complete 连接。图中颜色只表示截树后的簇，不是空间或时间顺序。连接方法、尺度和特征抽取都可能改变结果。参见 [R 的 hclust 文档](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/hclust.html)。
+
+## 复用示例模板
+
+在合成示例模式下下载目标任务的 CSV，直接切换到本机 CSV 并重新导入，可复查同一份结果。以森林图为例，B vs A 的下限约为 −0.436，区间跨过零。请将下限保留为数值。如果沿用旧版工作台导出的模板时该数字前多了单引号，请重新下载 1.2.1 的模板。自己的标识、词形与证据等文本字段仍保留表格公式防护。为保持原始类型可另存 RDS。
 
 ## 交付图形和数据
 

@@ -1,7 +1,7 @@
 Package: rlingmentor
 Type: Package
 Title: Reproducible Linguistics Labs for R Learners
-Version: 1.2.0
+Version: 1.2.1
 Authors@R: person("qffgsy", role = c("aut", "cre"),
     email = "175368540+qffgsy@users.noreply.github.com")
 Description: Analyse pre-tokenised corpora, annotation decisions, speech

@@ -1,12 +1,14 @@
 # rlingmentor ｜ R 语言学研究与科研制图
 
-用一份数据练习 R，也能把同样的分析带回自己的研究。1.2.0 提供 **43 项工作台任务、36 个绘图函数和 20 份合成示例**。41 项任务可直接出图。分词表转换和 KWIC 以表格返回，需要对齐文字时可选语境对齐图。
+用一份数据练习 R，也能把同样的分析带回自己的研究。1.2.1 提供 **43 项工作台任务、36 个绘图函数和 20 份合成示例**。41 项任务可直接出图。分词表转换和 KWIC 以表格返回，需要对齐文字时可选语境对齐图。
 
-[下载版本与安装包](https://github.com/qffgsy/rlingmentor/releases/tag/v1.2.0)　·　[离线图册](https://github.com/qffgsy/rlingmentor/releases/download/v1.2.0/rlingmentor-figures-1.2.0.html)　·　[课堂脚本](course/start.R)　·　[制图脚本](course/figures.R)　·　[43 项任务索引](course/graphics.md)　·　[字段模板](examples/SCHEMA.md)
+[下载版本与安装包](https://github.com/qffgsy/rlingmentor/releases/tag/v1.2.1)　·　[离线图册](https://github.com/qffgsy/rlingmentor/releases/download/v1.2.1/rlingmentor-figures-1.2.1.html)　·　[课堂脚本](course/start.R)　·　[制图脚本](course/figures.R)　·　[43 项任务索引](course/graphics.md)　·　[字段模板](examples/SCHEMA.md)
 
 ![工作台实际绘图示例，按同句词位对统计的搭配网络与以说话人为单位的基频轨迹](course/preview.png)
 
 上图取自本包合成数据。左图的线宽表示同句窗口内共现的次数，右图的粗线表示说话人等权均值。
+
+1.2.1 已修复工作台下载森林图模板时负数前多出单引号的问题。使用过 1.2.0 的同学可以升级并重新下载，也可以直接用 [原始估计表示例](inst/extdata/estimates.csv)。
 
 ## 第一次运行
 
@@ -14,7 +16,7 @@
 
 ```r
 install.packages(c("remotes","shiny","ggplot2"), repos = "https://cloud.r-project.org")
-remotes::install_github("qffgsy/rlingmentor@v1.2.0", upgrade = "never")
+remotes::install_github("qffgsy/rlingmentor@v1.2.1", upgrade = "never")
 library(rlingmentor)
 run_workbench()
 ```
@@ -54,7 +56,7 @@ out$plot
 
 ## 手动安装与本地运行
 
-**手动安装**　若网络无法从 GitHub 直接安装，先下载发布页中的 `rlingmentor_1.2.0.tar.gz`，再运行 `install.packages(file.choose(), repos = NULL, type = "source")`。Windows R 4.6 用户还可下载 `rlingmentor_1.2.0.zip` 并将 type 改为 `"win.binary"`。GitHub 自动生成的 Source code ZIP 是项目目录压缩包，不能当作 Windows 二进制包安装。工作台需要另外安装 shiny 和 ggplot2。
+**手动安装**　若网络无法从 GitHub 直接安装，先下载发布页中的 `rlingmentor_1.2.1.tar.gz`，再运行 `install.packages(file.choose(), repos = NULL, type = "source")`。Windows R 4.6 用户还可下载 `rlingmentor_1.2.1.zip` 并将 type 改为 `"win.binary"`。GitHub 自动生成的 Source code ZIP 是项目目录压缩包，不能当作 Windows 二进制包安装。工作台需要另外安装 shiny 和 ggplot2。
 
 **解压运行**　在仓库根目录可依次运行 `source("scripts/install.R")`、`source("scripts/smoke_test.R")` 和 `shiny::runApp("app", host="127.0.0.1")`。批量演示用 `Rscript scripts/demo.R`，输出位于 output-demo。安装依赖前请确认网络可用。
 

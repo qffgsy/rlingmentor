@@ -1,10 +1,10 @@
-# rlingmentor 1.2.0 ｜ 科研绘图实验
+# rlingmentor 1.2.1 ｜ 科研绘图实验
 # 在 RStudio 中打开，点击 Source。示例均为合成数据。
 # 首次安装时请单独运行下列命令。
 # install.packages(c("remotes","ggplot2","shiny","ragg","svglite","systemfonts","ggrepel"))
-# remotes::install_github("qffgsy/rlingmentor@v1.2.0",upgrade="never")
+# remotes::install_github("qffgsy/rlingmentor@v1.2.1",upgrade="never")
 library(rlingmentor)
-stopifnot(packageVersion("rlingmentor") >= "1.2.0")
+stopifnot(packageVersion("rlingmentor") >= "1.2.1")
 print(ling_tasks())
 
 # 1. 原版六图 ------------------------------------------------------------

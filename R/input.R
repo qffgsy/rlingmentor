@@ -32,6 +32,11 @@ ling_example <- function(name = "tokens") {
   if (!is.character(name) || length(name) != 1L || !name %in% choices)
     stop("Available examples: ", paste(choices, collapse = ", "))
   d <- read_ling_csv(.resources("extdata", paste0(name, ".csv")))
+  # A negative bound is a signed measurement, not a spreadsheet formula.
+  # Type the known bundled columns without relaxing escaping for arbitrary text.
+  if (name %in% c("estimates","predictions"))
+    d <- .nums(d,c("estimate","lower","upper","level"))
+  if (name=="regions") d <- .nums(d,c("lon","lat"))
   if (name=="regression") d$practice <- as.numeric(d$practice)
   if (name=="features") d[setdiff(names(d),c("doc_id","group"))] <-
     lapply(d[setdiff(names(d),c("doc_id","group"))],as.numeric)
