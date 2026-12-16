@@ -1,0 +1,13 @@
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+.Renviron
+output-demo/
+*.Rcheck/
+*.tar.gz
+*.zip
+*.xlsx
+*.log
+*.Rproj
+.DS_Store

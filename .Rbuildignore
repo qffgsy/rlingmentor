@@ -1,0 +1,15 @@
+^\.git.*$
+^scripts$
+^examples$
+^app$
+^assets$
+^agents$
+^lessons$
+^references$
+^README\.md$
+^SKILL\.md$
+^RELEASE-CHECK\.md$
+^CHANGELOG\.md$
+^output-demo$
+^course$
+^docs$

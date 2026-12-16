@@ -1,0 +1,14 @@
+doc_id,sent_id,token_id,token,group,pos_base,pos_context,construction,evidence,confidence,scheme_version
+a01,1,1,王,A,NOUN,VERB,N_to_V,自拟片段中占谓语位，后接代词宾语。另解待复核,0.85,v1
+a01,1,2,之,A,PRON,PRON,none,作宾语,0.9,v1
+a02,1,1,夜,B,NOUN,ADV,N_adverbial,修饰后面的动作，表示时间,0.92,v1
+a02,1,2,行,B,VERB,VERB,none,句中作谓语,0.95,v1
+a03,1,1,山,B,NOUN,NOUN,none,与水并列,0.98,v1
+a03,1,2,水,B,NOUN,NOUN,none,与山并列,0.98,v1
+a04,1,1,客,A,NOUN,NOUN,none,句中作主语,0.89,v1
+a04,1,2,衣,A,NOUN,VERB,N_to_V,接宾语帛，解释为穿着,0.94,v1
+a04,1,3,帛,A,NOUN,NOUN,none,动作涉及的对象,0.91,v1
+a05,1,1,友,B,NOUN,VERB,putative,后接宾语，暂按以之为友解释,0.64,v1
+a05,1,2,之,B,PRON,PRON,none,回指前文对象,0.88,v1
+a06,1,1,南,A,NOUN,ADV,uncertain,可能表示方向，仍需查看上文,,v1
+a06,1,2,行,A,VERB,VERB,none,动作谓语,0.9,v1

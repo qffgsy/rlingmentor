@@ -1,0 +1,37 @@
+body {color:#1b2c42;background:#f8f9fb;font:15px/1.55 "Microsoft YaHei UI","PingFang SC",sans-serif}
+.container-fluid {max-width:1400px;margin:auto;padding:0 30px}
+header {display:flex;align-items:baseline;gap:20px;flex-wrap:wrap;border-bottom:2px solid #203e65;padding:23px 0 17px}
+h1 {font-size:25px;font-weight:bold;margin:0}
+h1 span {font:700 21px Georgia;color:#224f8f;margin-right:17px}
+header small {margin-left:auto;color:#566780;font-size:14px}
+h2 {font-size:23px;font-weight:700;margin:20px 0 12px}
+h3 {font-size:17px;font-weight:700;margin:18px 0 11px}
+main {display:grid;grid-template-columns:minmax(265px,295px) minmax(0,1fr);gap:32px;padding-top:22px}
+aside {padding:0 24px 0 0;border-right:1px solid #d8dee8;min-width:0}
+section {min-width:0}
+.shiny-input-container:not(.shiny-input-container-inline){width:100%}
+.form-control {height:36px;box-shadow:none;border-color:#c3cdda;border-radius:4px;font-size:15px}
+.control-label {font-size:14px;color:#30445d}
+select#task {font-size:17px;font-weight:600;color:#174779;height:42px}
+.nav-tabs>li>a {font-weight:600;border:none;color:#485e78;border-bottom:3px solid transparent;padding:9px 15px}
+.nav-tabs>li.active>a,.nav-tabs>li.active>a:focus,.nav-tabs>li.active>a:hover {background:transparent;color:#194b88;border:none;border-bottom:3px solid #215591}
+.leadtext {color:#394f69;margin:12px 0;max-width:68em}
+.summary {font-size:17px;font-weight:600;margin:9px 0;color:#163f72}
+.btn {border-radius:4px;border:1px solid #c6d0e0;color:#1e4a83;background:#fff;font-weight:500;padding:7px 12px}
+.btn:hover {background:#e1ebfa;color:#143756}
+.btn-primary,.btn-primary:focus {color:white;background:#1f4f89;border-color:#1f4f89}
+.actions {display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tab-content {padding-bottom:30px}
+.sheet {overflow:auto;max-height:420px;background:white}
+.sheet th {position:sticky;top:0;background:#eaf0f8;z-index:1}
+.sheet td,.sheet th {white-space:nowrap;padding:8px 12px!important;font-size:14px}
+.sheet td {font-variant-numeric:tabular-nums}
+.note,.help-block {color:#53657d;font-size:13px;overflow-wrap:anywhere}
+pre {background:#f0f4fa;border:none;padding:18px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font-size:14px;color:#1d3c60}
+#feedback {color:#854021;margin-top:10px}
+#tblpick .form-group {display:flex;align-items:center;gap:14px;margin:8px 0}
+#tblpick .control-label {min-width:75px;margin:0}
+#tblpick .form-group>div {min-width:160px}
+#plot {background:white}
+.shiny-output-error-validation {color:#95421d;padding:10px 0}
+@media(max-width:800px){main{display:block}aside{border:0;padding:0}.container-fluid{padding:0 14px}header{gap:8px}header small{margin:0}.nav-tabs>li>a{padding:9px 8px;font-size:14px}h1{font-size:20px}h1 span{font-size:18px}h2{font-size:19px}}
