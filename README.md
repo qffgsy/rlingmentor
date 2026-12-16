@@ -2,7 +2,7 @@
 
 用同一份数据在 R 函数和本地 Shiny 工作台之间切换。课程版 1.1.0 提供 16 项任务、7 份合成数据和可下载的 R 脚本。适合第一次接触语料分析、古汉语标注和语言实验的同学。
 
-**[课程实验](course/lab.md)　·　[数据模板](examples/SCHEMA.md)　·　[下载安装包](https://github.com/qffgsy/rlingmentor/releases/tag/v1.1.0)**
+**[课堂脚本](course/start.R)　·　[课程实验](course/lab.md)　·　[数据模板](examples/SCHEMA.md)　·　[下载安装包](https://github.com/qffgsy/rlingmentor/releases/tag/v1.1.0)**
 
 ## 第一次运行
 
@@ -14,6 +14,8 @@ remotes::install_github("qffgsy/rlingmentor@v1.1.0", upgrade = "never")
 library(rlingmentor)
 run_workbench()
 ```
+
+用 RStudio 练习时，打开[课堂脚本](course/start.R)，点击 GitHub 文件右上方的下载按钮。安装完成后，在 RStudio 打开脚本，点击 Source 即可运行。示例会核对词频排行、搭配、关键词、活用反查、标注一致性和前后测六项结果。要修改参数，建议逐段运行。
 
 工作台只在本机 127.0.0.1 运行。停止时在 RStudio 按 Esc。在示例模式选择“窗口搭配”，把“之”的窗口从 2 改成 1，观察“书”的次数。点击“复现脚本 R”可保存当前调用。
 
