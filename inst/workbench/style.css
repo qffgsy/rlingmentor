@@ -35,3 +35,10 @@ pre {background:#f0f4fa;border:none;padding:18px;white-space:pre-wrap;overflow-w
 #plot {background:white}
 .shiny-output-error-validation {color:#95421d;padding:10px 0}
 @media(max-width:800px){main{display:block}aside{border:0;padding:0}.container-fluid{padding:0 14px}header{gap:8px}header small{margin:0}.nav-tabs>li>a{padding:9px 8px;font-size:14px}h1{font-size:20px}h1 span{font-size:18px}h2{font-size:19px}}
+
+.print-controls {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;max-width:740px}
+#font_note {margin-bottom:1em}
+#tblpick .form-group {flex-wrap:wrap}
+#plot img {max-width:100%}
+.shiny-input-container:not(.shiny-input-container-inline){max-width:100%}
+@media(max-width:800px){.nav-tabs>li>a{font-size:14px;padding:9px 6px}.sheet{max-width:100%}.nav-tabs{display:flex;flex-wrap:wrap}}

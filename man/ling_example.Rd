@@ -14,11 +14,11 @@ check_tokens(d)
 as_token_table(d, text = "text")
 }
 \arguments{
-  \item{name}{Example stem: tokens, sentences, annotation, ratings, prepost, vowels or trials.}
+  \item{name}{Example stem. Choices include annotation, annotation_v1, corpus, durations, estimates, features, likert, periods, pitch, predictions, prepost, ratings, regions, regression, sentences, syntax, tokens, trials, variants, vowels .}
   \item{path}{Local UTF-8 CSV file. Blank fields denote missing values. Literal NA is a string.}
   \item{d}{Data frame as described below. In run_task, NULL selects the matching synthetic example.}
   \item{cols}{Required column names.}
-  \item{text}{Column containing whitespace-delimited tokens.}
+  \item{text}{Column containing whitespace-delimited tokens, or a string to inspect for font coverage.}
 }
 \details{Token tables use doc_id, sent_id, positive integer token_id, token and group. The position key is unique. A document belongs to one group. Conversion expects one row per sentence with doc_id, sent_id, group and text. This does not perform linguistic segmentation. Numeric measurement columns must be finite when observed.}
 \value{A data frame. Validators return their input invisibly or signal an error.}

@@ -28,10 +28,14 @@ read_ling_csv <- function(path) {
   file.path(get(".rlm_home", envir = environment(.resources)), "inst", ...)
 }
 ling_example <- function(name = "tokens") {
-  choices <- c("tokens", "annotation", "ratings", "prepost", "vowels", "trials", "sentences")
-  if (length(name) != 1L || !name %in% choices)
+  choices <- sub("[.]csv$", "", list.files(.resources("extdata"), pattern = "[.]csv$"))
+  if (!is.character(name) || length(name) != 1L || !name %in% choices)
     stop("Available examples: ", paste(choices, collapse = ", "))
-  read_ling_csv(.resources("extdata", paste0(name, ".csv")))
+  d <- read_ling_csv(.resources("extdata", paste0(name, ".csv")))
+  if (name=="regression") d$practice <- as.numeric(d$practice)
+  if (name=="features") d[setdiff(names(d),c("doc_id","group"))] <-
+    lapply(d[setdiff(names(d),c("doc_id","group"))],as.numeric)
+  d
 }
 
 .cols <- function(d, cols) {

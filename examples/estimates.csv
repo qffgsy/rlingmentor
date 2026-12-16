@@ -1,0 +1,5 @@
+"term","estimate","lower","upper","level","scale","reference"
+"Intercept",55.0866071428571,51.7904693765237,58.3827449091905,0.95,"Score points","A at practice 0"
+"B vs A",4.22589285714286,-0.435549875455982,8.8873355897417,0.95,"Score points","A at practice 0"
+"Practice",1.99732142857143,1.08313729568617,2.91150556145669,0.95,"Score points","A at practice 0"
+"Interaction",1.61517857142857,0.322326972195947,2.90803017066119,0.95,"Score points","A at practice 0"

@@ -22,7 +22,7 @@ lexical_diversity(d, window = 50L)
   \item{top}{Highest rank to show, retaining ties.}
   \item{scale}{Positive frequency multiplier.}
   \item{exclude}{Exact forms to omit from ranking only.}
-  \item{target}{Exact token string, or target group name in keywords.}
+  \item{target}{Target word, comparison group or NULL for a graph of the most frequent terms.}
   \item{window}{Number of tokens per side, or fixed document window length for MATTR.}
 }
 \details{See \code{\link{ling_example}} for token fields. POS requires pos. Ranking uses full denominators even after exclusion. Document coverage counts documents with a hit. DP is half the sum of absolute differences between hit shares and document size shares, undefined for zero hits. MATTR averages type-token ratios of equal-length overlapping windows, within documents in first-seen sentence order and numeric token order. Short documents have zero windows and missing MATTR.}

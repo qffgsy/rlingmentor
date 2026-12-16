@@ -1,0 +1,6 @@
+﻿doc_id,sent_id,token_id,token,group,pos_base,pos_context,construction,evidence
+a01,1,1,王,A,NOUN,VERB,N_to_V,自拟例句中用作谓语；仅演示
+a01,1,2,之,A,PRON,PRON,none,示例指代
+a02,1,1,夜,B,NOUN,ADV,N_adverbial,自拟教学标签；分析可有争议
+a02,1,2,行,B,VERB,VERB,none,示例谓语
+a03,1,1,山,B,NOUN,NOUN,none,示例名词

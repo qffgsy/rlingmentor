@@ -1,7 +1,7 @@
 Package: rlingmentor
 Type: Package
 Title: Reproducible Linguistics Labs for R Learners
-Version: 1.1.0
+Version: 1.2.0
 Authors@R: person("qffgsy", role = c("aut", "cre"),
     email = "175368540+qffgsy@users.noreply.github.com")
 Description: Analyse pre-tokenised corpora, annotation decisions, speech
@@ -11,7 +11,7 @@ Description: Analyse pre-tokenised corpora, annotation decisions, speech
 License: file LICENSE
 Encoding: UTF-8
 Depends: R (>= 4.1)
-Imports: stats, utils
-Suggests: ggplot2 (>= 3.4.0), shiny (>= 1.7.0)
+Imports: stats, utils, tools, grDevices, grid
+Suggests: ggplot2 (>= 3.4.0), shiny (>= 1.7.0), svglite, sf, systemfonts, ggrepel
 URL: https://github.com/qffgsy/rlingmentor
 BugReports: https://github.com/qffgsy/rlingmentor/issues

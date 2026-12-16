@@ -1,5 +1,7 @@
 # 一节 R 课的语言学实验
 
+配套 [课堂脚本](start.R) 和 [科研制图指南](graphics.md) 提供逐段练习及图形参数。
+
 先用 `library(rlingmentor)` 载入包。若使用解压目录，可以在根目录改用 `source("scripts/core.R", encoding="UTF-8")` 和 `source("scripts/plots.R", encoding="UTF-8")`。本页数据全部为自拟示例，只说明方法。把每段代码放进 RStudio，先预测结果，再执行和修改。
 
 ## 1　“之”在两组里的频率相同吗
