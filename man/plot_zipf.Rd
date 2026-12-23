@@ -13,12 +13,12 @@
 \usage{
 plot_zipf(d, by_group = TRUE, min_n = 1L)
 plot_wordcloud(d, limit = 35L, min_n = 1L, seed = 42L)
-plot_concordance(d, target = "之", window = 3L, limit = 12L)
-plot_positions(d, target = "之", relative = TRUE)
-plot_document_distribution(d, target = "之", scale = 10000, level = 0.95)
+plot_concordance(d, target = "\\u4e4b", window = 3L, limit = 12L)
+plot_positions(d, target = "\\u4e4b", relative = TRUE)
+plot_document_distribution(d, target = "\\u4e4b", scale = 10000, level = 0.95)
 plot_period_trend(d, step = 1L, scale = 10000, level = 0.95, reps = 1000L, seed = 42L)
-plot_collocation_network(d, target = "之", window = 2L, min_n = 1L, limit = 12L, seed = 42L)
-plot_collocation_dots(d, target = "之", window = 2L, min_n = 1L, limit = 15L)
+plot_collocation_network(d, target = "\\u4e4b", window = 2L, min_n = 1L, limit = 12L, seed = 42L)
+plot_collocation_dots(d, target = "\\u4e4b", window = 2L, min_n = 1L, limit = 15L)
 plot_pos_dots(d)
 }
 \arguments{

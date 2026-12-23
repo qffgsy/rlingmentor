@@ -55,7 +55,7 @@
        linewidth=.58,arrow=grid::arrow(length=grid::unit(1.65,"mm"),type="closed"))+
        ggplot2::geom_label(data=edge,ggplot2::aes((head_id+token_id)/2,distance+.16,
              label=relation,colour=direction),size=size*.78,label.padding=grid::unit(.1,"lines"))+
-       ggplot2::scale_colour_manual(values=c(Left=.blue,Right=.orange),guide="none")
+       .course_scale(ggplot2::scale_colour_manual(values=c(Left=.blue,Right=.orange),guide="none"),"left")
   }
   p+ggplot2::annotate("segment",x=r,xend=r,y=ymax-.13,yend=.16,colour=.dark,
       arrow=grid::arrow(length=grid::unit(1.7,"mm"),type="closed"))+
@@ -86,7 +86,7 @@
        ggplot2::geom_col(width=.78)+ggplot2::labs(x="Head-dependent distance (tokens)",y="Dependencies"),
       direction=ggplot2::ggplot(t$directions,ggplot2::aes(direction,n,fill=direction))+
        ggplot2::geom_col(width=.6)+ggplot2::labs(x="Dependent is on the ...",y="Dependencies"))
-  p+ggplot2::scale_fill_manual(values=c(Left=.blue,Right=.orange))+
+  p+.course_scale(ggplot2::scale_fill_manual(values=c(Left=.blue,Right=.orange)),"left")+
     ggplot2::labs(fill="Dependent",caption=sprintf("Left/right relative to head. Excluded %d roots.",
                   t$settings$roots))+.fig()
 }

@@ -93,7 +93,7 @@ prediction_intervals <- function(model,newdata,x,group=NULL,level=.95) {
   if (!z$continuous[1]) z$x <- factor(z$x,unique(z$x))
   pal <- .palette(z$group)
   p <- ggplot2::ggplot(z,ggplot2::aes(x,estimate,colour=group,group=group))+
-    ggplot2::scale_colour_manual(values=pal)+ggplot2::scale_fill_manual(values=pal)+
+    .course_scale(ggplot2::scale_colour_manual(values=pal),"nominal")+.course_scale(ggplot2::scale_fill_manual(values=pal),"nominal")+
     ggplot2::labs(x="Predictor",y=z$scale[1],colour="Group",fill="Group",
       caption=paste0(.percent(z$level[1])," confidence intervals for fitted means."))+.fig()
   if(z$continuous[1]) {

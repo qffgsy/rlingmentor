@@ -71,7 +71,7 @@
   ggplot2::ggplot(z,ggplot2::aes(count,term,colour=side,shape=side))+
     ggplot2::geom_vline(xintercept=0,colour="#99ABBB")+
     ggplot2::geom_segment(ggplot2::aes(xend=0,yend=term),linewidth=.8)+
-    ggplot2::geom_point(size=2.5)+ggplot2::scale_colour_manual(values=c(Left=.blue,Right=.orange))+
+    ggplot2::geom_point(size=2.5)+.course_scale(ggplot2::scale_colour_manual(values=c(Left=.blue,Right=.orange)),"left")+
     ggplot2::scale_x_continuous(limits=c(-g,g),labels=abs,breaks=if(g<6) -g:g else ggplot2::waiver())+
     ggplot2::labs(x="Left                     Count                     Right",y=NULL,colour=NULL,
                   shape=NULL,title=paste("Target",t$settings$target," | Window",t$settings$window))+.fig()
@@ -82,7 +82,7 @@
   ggplot2::ggplot(z,ggplot2::aes(pos,proportion,colour=group,shape=group))+
     ggplot2::geom_point(size=2.6,position=ggplot2::position_dodge(width=.5))+
     ggplot2::scale_y_continuous(labels=.percent,limits=c(0,1))+ggplot2::coord_flip()+
-    ggplot2::scale_colour_manual(values=.palette(z$group))+
+    .course_scale(ggplot2::scale_colour_manual(values=.palette(z$group)),"nominal")+
     ggplot2::scale_shape_manual(values=rep(c(16,17,15,3,7,8),length.out=length(unique(z$group))))+
     ggplot2::labs(y="Share of tokens in group",x="POS",shape="Group",colour="Group")+.fig()
 }
@@ -133,7 +133,7 @@
     ggplot2::geom_rect(data=rhs,ggplot2::aes(xmin=1,xmax=1.03,ymin=y0,ymax=y1),fill=.dark,colour="white")+
     ggplot2::geom_text(data=lhs,ggplot2::aes(y=(y0+y1)/2,label=paste(base,y1-y0)),x=-.05,hjust=1,size=3.4)+
     ggplot2::geom_text(data=rhs,ggplot2::aes(y=(y0+y1)/2,label=paste(context,y1-y0)),x=1.05,hjust=0,size=3.4)+
-    ggplot2::scale_fill_manual(values=.palette(z$base),guide="none")+
+    .course_scale(ggplot2::scale_fill_manual(values=.palette(z$base),guide="none"),"nominal")+
     ggplot2::coord_cartesian(xlim=c(-.42,1.42))+
     ggplot2::labs(title="Base class   to   contextual class",
        caption=sprintf("Ribbon width = token count. Included %d of %d annotations.",
@@ -153,7 +153,7 @@ plot_keyword_effects <- function(x,limit=15L) {
   b <- max(abs(z$effect))
   if (!b) b <- 1
   ggplot2::ggplot(z,ggplot2::aes(effect,term,fill=side))+
-    ggplot2::geom_col(width=.68)+ggplot2::scale_fill_identity()+
+    ggplot2::geom_col(width=.68)+.course_scale(ggplot2::scale_fill_identity(),"effect")+
     ggplot2::geom_vline(xintercept=0,colour=.dark,linewidth=.3)+
     ggplot2::scale_x_continuous(limits=c(-b,b))+
     ggplot2::labs(x=if(metric=="log_ratio") "Smoothed log2 ratio" else "Difference in document means",

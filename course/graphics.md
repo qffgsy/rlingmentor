@@ -1,4 +1,4 @@
-# rlingmentor 1.2.1 科研制图指南
+# rlingmentor 1.3.0 科研制图指南
 
 | 工作台任务 | run_task 名称 | 函数 | 合成 CSV |
 |---|---|---|---|
@@ -98,7 +98,7 @@ plot_predictions(prediction_intervals(fit, g, "practice", "course"))
 
 ## 复用示例模板
 
-在合成示例模式下下载目标任务的 CSV，直接切换到本机 CSV 并重新导入，可复查同一份结果。以森林图为例，B vs A 的下限约为 −0.436，区间跨过零。请将下限保留为数值。如果沿用旧版工作台导出的模板时该数字前多了单引号，请重新下载 1.2.1 的模板。自己的标识、词形与证据等文本字段仍保留表格公式防护。为保持原始类型可另存 RDS。
+在合成示例模式下下载目标任务的 CSV，直接切换到本机 CSV 并重新导入，可复查同一份结果。以森林图为例，B vs A 的下限约为 −0.436，区间跨过零。请将下限保留为数值。如果沿用旧版工作台导出的模板时该数字前多了单引号，请重新下载 1.3.0 的模板。自己的标识、词形与证据等文本字段仍保留表格公式防护。为保持原始类型可另存 RDS。
 
 ## 交付图形和数据
 
@@ -112,3 +112,21 @@ check_figure_font("sans")
 ```
 
 尺寸以毫米为单位。位图支持 72 至 1200 dpi，每张上限 6000 万像素。TIFF 使用 LZW。PDF 需要 Cairo，SVG 需要 svglite，字形检查使用 systemfonts。坐标轴和标题可设 family，单独的文字图层可能需另设字体。图层和字号可继续用 ggplot2 修改，保存时默认拒绝覆盖。复现时记录图源、种子、分析单位、筛选参数与软件版本。详见 [ggsave 文档](https://ggplot2.tidyverse.org/reference/ggsave.html)。
+
+## 1.3.0 制图实验
+
+先用原样式得到基准图，再从同一对象创建变体。主题参数 `theme` 取 `academic`、`journal`、`editorial`、`ink`、`song`、`japanese`、`nordic`、`ocean`、`botanical`、`midnight`、`geometry` 或 `rhythm`。用途 `purpose` 取 `scientific`、`presentation` 或 `artistic`。图层参数、显式连续色标或有科学含义的编码需要逐项核对。
+
+```r
+library(rlingmentor)
+x <- run_task("network", target = "书", with_plot = TRUE)
+p <- ling_style(x$plot, "ink", "artistic", base_size = 13,
+                accent = "#A64036", background = "#F6F3EB")
+print(p)
+print(ling_visual_check(p, sample_text = "书 F2"))
+print(ling_gallery(id = 10, render = TRUE))
+# 选择可写的新文件名，已有同名文件时改名
+# ling_export(p, "my_network", c("png","pdf"), width = 180, height = 125)
+```
+
+`ling_gallery()` 返回含代码与 CSV 实际路径的目录。`ling_palette()` 提供分类、顺序和发散色标。`ling_annotate()` 使用数据坐标。多面板请先逐图设计，再用 `ling_compose()` 组合。检查每个目标设备下的字体、分组顺序、刻度方向及标注。十项提示均需要人工核对。

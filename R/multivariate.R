@@ -69,7 +69,7 @@ document_features <- function(d,field="pos",limit=100L) {
     a <- t$scores
     p <- ggplot2::ggplot(a,ggplot2::aes(PC1,PC2,colour=group))+
       .axes_zero()+ggplot2::geom_point(ggplot2::aes(shape=group),size=2.8)+
-      ggplot2::scale_colour_manual(values=.palette(a$group))+
+      .course_scale(ggplot2::scale_colour_manual(values=.palette(a$group)),"nominal")+
       ggplot2::scale_shape_manual(values=rep(c(16,17,15,3,7),length.out=length(unique(a$group))))+
       ggplot2::labs(colour="Group",shape="Group")
     if(s$labels) p <- p+.labels(ggplot2::aes(label=doc_id))
@@ -114,7 +114,7 @@ document_features <- function(d,field="pos",limit=100L) {
   if (what!="both") z <- z[z$type==if(what=="documents") "Document" else "Feature",]
   p <- ggplot2::ggplot(z,ggplot2::aes(CA1,CA2,colour=type))+
     .axes_zero()+ggplot2::geom_point(ggplot2::aes(shape=type),size=2.5)+
-    ggplot2::scale_colour_manual(values=c(Document=.blue,Feature=.orange))+
+    .course_scale(ggplot2::scale_colour_manual(values=c(Document=.blue,Feature=.orange)),"ca")+
     ggplot2::labs(x=paste("CA1",.percent(v[1])),y=paste("CA2",.percent(v[2])),
            colour=NULL,shape=NULL,caption="Principal coordinates. Do not interpret document-to-feature distances.")+.fig()
   if(t$settings$labels) p <- p+.labels(ggplot2::aes(label=name))
@@ -167,7 +167,7 @@ document_features <- function(d,field="pos",limit=100L) {
                                                       colour=.dark,linewidth=.6)+
     ggplot2::geom_point(data=d,ggplot2::aes(order,0,colour=factor(cluster)),size=2.7)+
     ggplot2::scale_x_continuous(breaks=d$order,labels=d$doc_id)+
-    ggplot2::scale_colour_manual(values=.palette(d$cluster))+
+    .course_scale(ggplot2::scale_colour_manual(values=.palette(d$cluster)),"nominal")+
     ggplot2::labs(x=NULL,y="Merge height",colour="Cluster",caption=cap)+.fig()+
     ggplot2::theme(axis.text.x=ggplot2::element_text(angle=60,hjust=1))
 }

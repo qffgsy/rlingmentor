@@ -116,12 +116,38 @@ server <- function(input, output, session) {
       rt = list(lower=num(input$range)[1],upper=num(input$range)[2]),
       if (task() %in% c("pos","import")) list() else graphics_args(task(),input,d))
   })
-  res <- reactive({
+  computed <- reactive({
     x <- d()
     args <- parameters()
     if (task() %in% c("freq","pos","vowel","reverse","rt","matrix")) args$style <- req(input$style_mode)
     tryCatch(do.call(run_task, c(list(task=task(),d=x,with_plot=TRUE),args),quote=TRUE),
              error = function(e) validate(need(FALSE,paste("请检查字段和参数。",conditionMessage(e)))))
+  })
+  look <- reactive({
+    key <- input$design_theme
+    if (is.null(key) || key=="original") return(NULL)
+    colour <- function(z) {
+      if (!length(z) || !nzchar(trimws(z))) return(NULL)
+      z <- trimws(z)
+      validate(need(grepl("^#[0-9a-fA-F]{6}$",z),"请将颜色写成 # 加六位十六进制数，或留空。"))
+      z
+    }
+    size <- if (isTRUE(input$custom_pt)) req(input$design_size)
+    if (!is.null(size)) validate(need(is.finite(size) && size>=6 && size<=30,"请设置 6 至 30 pt 的字号。"))
+    list(theme=.pick(key,designs$key),purpose=.pick(req(input$design_purpose),unname(purpose_items)),
+         accent=colour(input$ink_accent),background=colour(input$ink_paper),
+         base_size=size,marks=isTRUE(input$restyle_marks))
+  })
+  res <- reactive({
+    answer <- computed()
+    if (is.null(answer$plot)) return(answer)
+    spec <- look()
+    if (!is.null(spec)) answer$plot <- do.call(ling_style,c(list(plot=answer$plot),spec))
+    answer
+  })
+  output$style_status <- renderUI({
+    if (is.null(res()$plot) || is.null(look())) return(NULL)
+    note(paste("正在使用",designs$label[match(look()$theme,designs$key)],"。在数据美学页调整或还原。"))
   })
   status <- reactive(paste(if (demo()) "合成示例" else "本机 CSV", " · ",nrow(d())," 行输入",sep = ""))
   output$origin_text <- renderUI(note(status()))
@@ -132,7 +158,7 @@ server <- function(input, output, session) {
       reverse = paste0("命中 ",nrow(x)," 条。下图为全表，筛选结果见命中表。"),
       agreement = sprintf("配对 %d 条，分歧 %d 条，缺失 %d 条。一致率 %.1f%%，κ = %.3f",
         x$paired, x$paired-x$agreements, x$missing, 100*x$observed, x$kappa),
-      prepost = paste0("完整配对 ",sum(x$paired)," 人，排除 ",sum(x$excluded)," 人。橙线表示组均值。"),
+      prepost = paste0("完整配对 ",sum(x$paired)," 人，排除 ",sum(x$excluded)," 人。粗线表示组均值。"),
       rt = with(r$tables$audit, sprintf("错误 %d 次，正确但超范围 %d 次，保留 %d 次。",incorrect,correct_outside,retained)),
       dispersion = sprintf("%d 篇中覆盖 %.1f%%，DP = %.3f",x$documents,100*x$coverage,x$DP),
       doc_keywords = if(nrow(x)) sprintf("每万词均值差为目标组减参照组。%s，共 %d 次。",
@@ -192,7 +218,7 @@ server <- function(input, output, session) {
                                  content=function(file) safe_csv(current(),file))
   output$bundle <- downloadHandler(filename=function() paste0(task(),"-tables.rds"),
     content=function(file) saveRDS(c(res()[c("task","parameters","tables")],
-      list(source=status(),session=utils::sessionInfo())),file))
+      list(source=status(),session=utils::sessionInfo(),design=if(!is.null(res()$plot)) look())),file))
   output$png <- downloadHandler(filename=function() paste0(task(),".png"),content=function(file) {
     export_figure(req(res()$plot),file,format="png",overwrite=TRUE)
   })
@@ -204,10 +230,15 @@ server <- function(input, output, session) {
     load <- if (demo()) paste0("d <- ling_example(",fmt(sample_name()),")") else "d <- read_ling_csv(file.choose())"
     args <- vapply(names(r$parameters),function(nm)
       paste0(nm," = ",fmt(r$parameters[[nm]])),"")
+    style_code <- if (!is.null(r$plot) && !is.null(look())) {
+      spec <- look()
+      paste0("out$plot <- ling_style(out$plot, ",
+        paste(vapply(names(spec),function(k) paste0(k," = ",fmt(spec[[k]])),""),collapse=", "),")")
+    }
     paste(c(init,load,paste0("# ",catalogue$function_name[match(task(),catalogue$task)],"()"),
             paste0("out <- run_task(",fmt(task()),", d,\n  ",
                    paste(c(args,"with_plot = TRUE"),collapse=",\n  "),")"),
-            "names(out$tables)","out$table","if (!is.null(out$plot)) print(out$plot)",
+            style_code,"names(out$tables)","out$table","if (!is.null(out$plot)) print(out$plot)",
             "sessionInfo()"),collapse="\n")
   })
   dimensions <- reactive({
@@ -217,6 +248,7 @@ server <- function(input, output, session) {
     f <- trimws(input$font)
     list(width=w,height=h,dpi=dpi,family=if (length(f) && nzchar(f)) f else NULL)
   })
+  studio_server(input,output,session,res,look,dimensions)
   output$export_hint <- renderUI({
     r <- res()
     if (is.null(r$plot)) return(note("当前任务只有表格或暂无可绘制结果。"))

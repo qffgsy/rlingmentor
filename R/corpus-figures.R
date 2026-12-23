@@ -48,7 +48,7 @@
   z <- t$terms
   ggplot2::ggplot(z,ggplot2::aes(x,y,label=token,size=point_size,colour=colour))+
     ggplot2::geom_text(fontface="bold")+ggplot2::scale_size_identity()+
-    ggplot2::scale_colour_identity()+
+    .course_scale(ggplot2::scale_colour_identity(),"cloud")+
     ggplot2::coord_cartesian(xlim=c(-1,1)*z$span[1],ylim=range(z$y)+c(-.75,.75))+
     ggplot2::labs(caption="Word size increases with count. Use the table for exact values.")+
     .fig()+.blank_map()

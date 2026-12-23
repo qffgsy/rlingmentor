@@ -103,11 +103,16 @@ export_figure <- function(plot, file, width=160, height=110, dpi=300,
   if (format=="pdf" && !capabilities("cairo")) stop("This R build lacks Cairo PDF")
   device <- switch(format, png="png",pdf=grDevices::cairo_pdf,svg=svglite::svglite,
     tif=, tiff="tiff")
+  bg <- "white"
+  if (!inherits(plot,"patchwork")) {
+    candidate <- plot$theme$plot.background$fill
+    if (length(candidate)==1L && !is.na(candidate)) bg <- candidate
+  }
   if (format %in% c("tif","tiff"))
     ggplot2::ggsave(file,plot,device=device,width=width,height=height,units="mm",
-                    dpi=dpi,bg="white",compression="lzw")
+                    dpi=dpi,bg=bg,compression="lzw")
   else ggplot2::ggsave(file,plot,device=device,width=width,height=height,units="mm",
-                       dpi=dpi,bg="white")
+                       dpi=dpi,bg=bg)
   invisible(normalizePath(file,winslash="/",mustWork=TRUE))
 }
 

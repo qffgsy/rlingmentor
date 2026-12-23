@@ -14,9 +14,28 @@ if (isNamespace(environment())) utils::globalVariables(c(
 .accent <- "#AC461F"
 
 # Retain the original rendering path. The 1.1.0 minimal theme remains selectable.
-ling_theme <- function(base_size = 11, family = "sans", style = "classic") {
-  if (.classic(style)) .classic_ling_theme(base_size, family)
-  else .course_ling_theme(if (missing(base_size)) 12 else base_size, family)
+ling_theme <- function(base_size = 11, family = "sans", style = "classic",
+                       theme = NULL, purpose = "scientific", accent = NULL,
+                       background = NULL, foreground = NULL, legend = NULL) {
+  if (is.character(base_size) && missing(style) && is.null(theme)) {
+    theme <- base_size
+    base_size <- NULL
+  }
+  if (!is.null(theme) && !missing(style)) stop("Supply theme or style, not both")
+  key <- if (is.null(theme)) style else theme
+  .word(key)
+  if (key %in% c("classic","course")) {
+    if (any(!vapply(list(accent,background,foreground,legend),is.null,logical(1))) ||
+        !identical(purpose,"scientific")) stop("Choose a new theme for visual overrides")
+    size <- if (missing(base_size) || is.null(base_size)) {
+      if (key=="classic") 11 else 12
+    } else base_size
+    .num(size, 0.01, Inf, FALSE)
+    if (.classic(key)) return(.classic_ling_theme(size, family))
+    return(.course_ling_theme(size, family))
+  }
+  .make_theme(.visual_spec(key,purpose,if (missing(base_size)) NULL else base_size,
+                         if (missing(family)) NULL else family,accent,background,foreground,legend))
 }
 .classic <- function(style) {
   .word(style)
@@ -71,12 +90,12 @@ classic_figures <- function(d = ling_example("tokens"), a = ling_example("annota
   ggplot2::ggplot(f,ggplot2::aes(x=group,y=rate))+ggplot2::geom_col(fill="#0072B2",width=.65)+ggplot2::labs(x="Corpus group",y=paste0("Occurrences per ",format(f$scale[1],scientific=FALSE,trim=TRUE)," tokens"),title=paste("Target:",f$target[1]))+.classic_ling_theme()
 }
 .classic_plot_pos <- function(p) {
-  ggplot2::ggplot(p,ggplot2::aes(x=group,y=proportion,fill=pos))+ggplot2::geom_col(position="stack")+ggplot2::scale_y_continuous(labels=function(x)paste0(round(100*x),"%"),breaks=seq(0,1,.25))+ggplot2::scale_fill_viridis_d(option="D",end=.9)+ggplot2::labs(x="Corpus group",y="Token proportion",fill="POS")+.classic_ling_theme()
+  ggplot2::ggplot(p,ggplot2::aes(x=group,y=proportion,fill=pos))+ggplot2::geom_col(position="stack")+ggplot2::scale_y_continuous(labels=function(x)paste0(round(100*x),"%"),breaks=seq(0,1,.25))+.course_scale(ggplot2::scale_fill_viridis_d(option="D",end=.9),"nominal")+ggplot2::labs(x="Corpus group",y="Token proportion",fill="POS")+.classic_ling_theme()
 }
 .classic_plot_vowels <- function(d,normalized=FALSE) {
   check_vowels(d)
   if(normalized) { d <- normalize_vowels(d); d$xplot<-d$F2z; d$yplot<-d$F1z; unit<-"speaker z-score" } else { d$xplot<-d$F2; d$yplot<-d$F1; unit<-"Hz" }
-  ggplot2::ggplot(d,ggplot2::aes(x=xplot,y=yplot,colour=vowel,shape=vowel))+ggplot2::geom_point(alpha=.65,size=2)+ggplot2::scale_x_reverse()+ggplot2::scale_y_reverse()+ggplot2::scale_colour_viridis_d(end=.9)+ggplot2::labs(x=paste0("F2 (",unit,")"),y=paste0("F1 (",unit,")"),colour="Vowel",shape="Vowel")+.classic_ling_theme()
+  ggplot2::ggplot(d,ggplot2::aes(x=xplot,y=yplot,colour=vowel,shape=vowel))+ggplot2::geom_point(alpha=.65,size=2)+ggplot2::scale_x_reverse()+ggplot2::scale_y_reverse()+.course_scale(ggplot2::scale_colour_viridis_d(end=.9),"nominal")+ggplot2::labs(x=paste0("F2 (",unit,")"),y=paste0("F1 (",unit,")"),colour="Vowel",shape="Vowel")+.classic_ling_theme()
 }
 .classic_plot_rt <- function(m) {
   if(!nrow(m)) stop("No retained trials")
@@ -105,7 +124,7 @@ classic_figures <- function(d = ling_example("tokens"), a = ling_example("annota
     ggplot2::geom_col(width = .6) +
     ggplot2::scale_y_continuous(labels = function(x) paste0(round(100 * x), "%"),
                                 breaks = seq(0, 1, .25)) +
-    ggplot2::scale_fill_viridis_d(option = "D", end = .9) +
+    .course_scale(ggplot2::scale_fill_viridis_d(option = "D", end = .9),"nominal") +
     ggplot2::labs(x = "Corpus group", y = "Token proportion", fill = "POS") + .course_ling_theme()
 }
 .course_plot_vowels <- function(d, normalized = FALSE) {
@@ -124,7 +143,7 @@ classic_figures <- function(d = ling_example("tokens"), a = ling_example("annota
   ggplot2::ggplot(d, ggplot2::aes(xplot, yplot, colour = vowel)) +
     ggplot2::geom_point(alpha = .78, size = 2.7) +
     ggplot2::scale_x_reverse() + ggplot2::scale_y_reverse() +
-    ggplot2::scale_colour_viridis_d(end = .8) +
+    .course_scale(ggplot2::scale_colour_viridis_d(end = .8),"nominal") +
     ggplot2::labs(x = paste0("F2 (", unit, ")"), y = paste0("F1 (", unit, ")"),
                   colour = "Vowel") + .course_ling_theme()
 }
@@ -196,7 +215,7 @@ plot_rank <- function(x, metric = "n", label = "token", limit = 15L) {
   if (metric=="rate" && "scale" %in% names(x) && length(unique(x$scale))==1L)
     xlabel <- paste("Occurrences per",format(x$scale[1],scientific=FALSE,trim=TRUE),"tokens")
   p <- ggplot2::ggplot(z, ggplot2::aes(value, category, fill = highlight)) +
-    ggplot2::geom_col(width = .65) + ggplot2::scale_fill_identity() +
+    ggplot2::geom_col(width = .65) + .course_scale(ggplot2::scale_fill_identity(),"sign") +
     ggplot2::labs(x = xlabel, y = NULL) + .course_ling_theme()
   if (length(unique(z$group)) > 1L)
     p <- p + ggplot2::facet_wrap(~group, scales = "free_y")

@@ -27,11 +27,13 @@ pick <- function(id, title, items, value = NULL)
   selectInput(id, title, choices = items, selected = value, selectize = FALSE)
 note <- function(...) p(class = "note", ...)
 sheet <- function(id) div(class = "sheet", tableOutput(id))
+source(.resources("workbench","design.R"),encoding="UTF-8",local=TRUE)
+source(.resources("workbench","studio.R"),encoding="UTF-8",local=TRUE)
 ui <- fluidPage(
   tags$head(tags$meta(charset = "UTF-8"),
     tags$style(HTML(paste(readLines(.resources("workbench","style.css"), encoding = "UTF-8"),
                           collapse = "\n")))),
-  tags$header(h1(span("rlingmentor"),"语言学研究工作台"), tags$small("本地 R 计算　 /　科研制图版 1.2.1")),
+  tags$header(h1(span("rlingmentor"),"语言学研究工作台"), tags$small("本地 R 计算　 /　双模式版 1.3.0")),
   tags$main(
     tags$aside(
       pick("task", "研究任务", choices,"freq"),
@@ -48,11 +50,12 @@ ui <- fluidPage(
     ),
     tags$section(tabsetPanel(id = "panel",
       tabPanel("分析结果", value = "results",
-        uiOutput("overview"), uiOutput("graph"), uiOutput("tblpick"),
+        uiOutput("overview"), uiOutput("style_status"), uiOutput("graph"), uiOutput("tblpick"),
         uiOutput("count"), sheet("result"),
         div(class = "actions",downloadButton("csv","当前表 CSV"),uiOutput("png_link", inline = TRUE),
             downloadButton("bundle","全部表 RDS"),downloadButton("script","复现脚本 R")),
         note("预览最多 100 行。CSV 对疑似公式的文本加单引号，RDS 保留全部表、参数和原始类型。")),
+      studio_ui(), gallery_ui(),
       tabPanel("制图与导出", value="publish",
         h2("按出版尺寸导出"),
         uiOutput("export_hint"),

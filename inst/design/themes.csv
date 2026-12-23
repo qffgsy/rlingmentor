@@ -1,0 +1,13 @@
+key,name,label,body,heading,size,ratio,face,align,grid,axis,legend,pad,shape,stroke,alpha,text,background,primary,accent,third,fourth,fifth,sixth
+academic,Academic Minimal,极简学术,sans,sans,10.5,1.28,bold,0,y,base,bottom,12,16,0.40,0.88,#172935,#FFFFFF,#145880,#B44127,#237461,#62428F,#996317,#416272
+journal,Journal Classic,期刊铅印,serif,serif,10,1.16,bold,0,none,frame,right,10,15,0.42,1,#211F1C,#FFFFFF,#273955,#98362E,#416B54,#77527B,#81632C,#537689
+editorial,Editorial,杂志专栏,sans,sans,11,1.9,bold,0,x,base,top,17,18,0.77,1,#201E1B,#FFF9EF,#154A63,#C33B19,#956514,#593D85,#297361,#8B3F58
+ink,Ink Wash,水墨宣纸,serif,kai,11,1.62,plain,0.5,none,quiet,bottom,23,1,0.47,0.67,#202D2E,#F5F2E9,#324D52,#A64036,#5D7562,#72556A,#8C6B3E,#395979
+song,Song Dynasty,宋韵青瓷,serif,song,11.5,1.48,plain,0,soft,quiet,top,20,18,0.54,0.83,#223C39,#F7F3E6,#286561,#9A432D,#69662D,#535D83,#834665,#386481
+japanese,Japanese Minimal,日式留白,sans,serif,10.5,1.25,plain,0.5,none,base,bottom,26,21,0.35,0.92,#262A2F,#FCFBF8,#3C5061,#B62D3C,#3B7062,#755281,#986125,#4B6990
+nordic,Nordic,北欧晨光,sans,sans,11.5,1.4,bold,0,y,none,top,18,19,0.66,0.78,#193642,#F1F6F6,#245478,#A53F38,#286959,#73618A,#8A6417,#41696C
+ocean,Ocean,深蓝潮汐,sans,sans,11,1.57,bold,0,both,quiet,right,15,17,0.64,0.90,#0B3048,#EFF8FC,#164E90,#B24B17,#00716F,#4B4E95,#7F4379,#665609
+botanical,Botanical,植物标本,serif,serif,11,1.53,bold,0,soft,base,bottom,17,23,0.55,0.82,#233D2A,#F7F8EF,#216149,#A44429,#5C6A19,#765281,#416B83,#895716
+midnight,Midnight,夜间投影,sans,sans,12,1.60,bold,0,both,none,bottom,18,16,0.76,0.96,#EBF3FF,#101D33,#7CD9FA,#FFBF66,#70DDAF,#D4B9FF,#F992AE,#B4DA78
+geometry,Modern Geometry,几何秩序,sans,sans,11,1.5,bold,0,both,frame,top,14,22,0.85,1,#1A2042,#F5F5FB,#304BA6,#BE3822,#086B65,#814391,#7A591F,#405465
+rhythm,Chromatic Rhythm,色彩节奏,sans,sans,11.5,1.78,bold,0.5,x,none,bottom,21,17,0.81,0.88,#F9F2FF,#211936,#ABADFF,#FF9579,#81E3CC,#F2A9DD,#F4D76A,#83C8FF

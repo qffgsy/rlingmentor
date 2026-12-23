@@ -1,5 +1,4 @@
 \name{plot_rank}
-\alias{ling_theme}
 \alias{plot_rank}
 \alias{plot_frequency}
 \alias{plot_pos}
@@ -13,7 +12,6 @@
 \title{Visualise linguistics results}
 \description{Draw ranked values, rates, POS shares, transitions, confusion counts, paired scores, vowel spaces and participant means.}
 \usage{
-ling_theme(base_size = 11, family = "sans", style = "classic")
 plot_rank(x, metric = "n", label = "token", limit = 15L)
 plot_frequency(f, style = "classic")
 plot_pos(p, style = "classic")
@@ -24,11 +22,9 @@ plot_agreement(x)
 plot_prepost(x)
 plot_keyword_effects(x, limit = 15L)
 classic_figures(d = ling_example("tokens"), a = ling_example("annotation_v1"), v = ling_example("vowels"),
-    r = ling_example("trials"), target = "之", style = "classic")
+    r = ling_example("trials"), target = "\\u4e4b", style = "classic")
 }
 \arguments{
-  \item{base_size}{Theme text size in points.}
-  \item{family}{Installed font family. NULL keeps the plot defaults on export.}
   \item{style}{Use classic for 1.0.0 or course for the 1.1.0 design.}
   \item{x}{A table or analysis object to plot, or the x-column name for a prediction grid.}
   \item{metric}{Numeric result column for bar lengths.}
@@ -47,7 +43,7 @@ classic_figures(d = ling_example("tokens"), a = ling_example("annotation_v1"), v
   \item{target}{Target word, comparison group or NULL for a graph of the most frequent terms.}
 }
 \details{Requires ggplot2. Use the full returned list for the pre-post and agreement plots. The horizontal vowel axis represents F2, the vertical axis F1, both reversed. Transition shading represents row proportions and labels are raw counts. Use classic_figures() to reproduce the original six plots with the original five-row annotation table. The style argument also applies in run_task for freq, pos, reverse, vowel, rt and matrix. Keyword charts use a common symmetric scale.}
-\value{A ggplot, a list of six ggplots for classic_figures, or a theme for ling_theme.}
+\value{A ggplot, a list of six ggplots for classic_figures.}
 \examples{
 if (requireNamespace("ggplot2", quietly = TRUE)) {
   x <- prepost_analysis(ling_example("prepost"))

@@ -1,11 +1,11 @@
-# rlingmentor 1.2.1 | RStudio 课堂实验
+# rlingmentor 1.3.0 | RStudio 课堂实验
 # 全部数据都是合成示例。先用原参数运行一次，核对通过后再改参数。
 # 在 RStudio 用 Ctrl + Enter 运行选中行，或点 Source 运行全文。
 # macOS 用 Command + Enter。脚本不要求切换工作目录。
 
-# 第一次运行前，请去掉下面两条安装命令开头的注释符并执行。
-# install.packages(c("remotes", "shiny", "ggplot2"), repos = "https://cloud.r-project.org")
-# remotes::install_github("qffgsy/rlingmentor@v1.2.1", upgrade = "never")
+# 如尚未安装，仅按需要运行。第一行需网络，第二行可离线。
+# install.packages(c("shiny", "ggplot2"), repos = "https://cloud.r-project.org")
+# install.packages(file.choose(), repos=NULL, type="source") # 选本版 tar.gz
 
 # 0. 准备词表 ----
 library(rlingmentor)

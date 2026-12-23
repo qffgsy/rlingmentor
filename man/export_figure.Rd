@@ -6,7 +6,7 @@
 \usage{
 export_figure(plot, file, width = 160, height = 110, dpi = 300, format = NULL, family = NULL,
     overwrite = FALSE)
-check_figure_font(family = "sans", text = "之學語音ʃŋɕɯˈ")
+check_figure_font(family = "sans", text = "\\u4e4b\\u5b78\\u8a9e\\u97f3\\u0283\\u014b\\u0255\\u026f\\u02c8")
 }
 \arguments{
   \item{plot}{A ggplot object.}

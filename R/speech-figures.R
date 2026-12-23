@@ -27,7 +27,7 @@
     ggplot2::geom_text(ggplot2::aes(label=vowel),vjust=-1.25,fontface="bold")+
     ggplot2::scale_x_reverse(expand=ggplot2::expansion(mult=.15))+
     ggplot2::scale_y_reverse(expand=ggplot2::expansion(mult=.19))+
-    ggplot2::scale_colour_manual(values=.palette(z$vowel),guide="none")+
+    .course_scale(ggplot2::scale_colour_manual(values=.palette(z$vowel),guide="none"),"nominal")+
     ggplot2::labs(x=paste0("F2 (",z$unit[1],")"),y=paste0("F1 (",z$unit[1],")"),
         caption=paste("Dots: speaker means. Crosses:",.percent(z$level[1]),"axis-wise t intervals."))+.fig()
 }
